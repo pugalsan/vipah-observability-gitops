@@ -1,0 +1,18 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: prometheus-datasource
+  namespace: monitoring
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: ssp-grafana
+  datasource:
+    name: Prometheus
+    type: prometheus
+    access: proxy
+    editable: true
+    isDefault: true
+    url: http://prometheus-operator-kube-p-prometheus.monitoring.svc:9090
+    jsonData:
+      timeInterval: 5s

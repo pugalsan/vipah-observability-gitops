@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: prometheus-operator
+  namespace: openshift-gitops
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: vipah
+  sources:
+    - repoURL: https://charts.bitnami.com/bitnami
+      chart: kube-prometheus
+      targetRevision: 11.3.10
+      helm:
+        releaseName: prometheus-operator
+        valueFiles:
+          - $values/monitoring/helm-values/kube-prometheus-values.yaml
+    - repoURL: https://github.com/pugalsan/vipah-observability-gitops.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

@@ -1,0 +1,47 @@
+# Bitnami kube-prometheus — VIP AH doc (Bitnami legacy images). Routes replace nginx Ingress on OCP.
+alertmanager:
+  ingress:
+    enabled: false
+  persistence:
+    enabled: true
+  image:
+    repository: bitnamilegacy/alertmanager
+
+prometheus:
+  persistence:
+    enabled: true
+  scrapeInterval: 1m
+  evaluationInterval: 1m
+  image:
+    repository: bitnamilegacy/prometheus
+  resources:
+    requests:
+      cpu: 500m
+      memory: 2Gi
+      ephemeral-storage: 8Gi
+    limits:
+      cpu: 2000m
+      memory: 4Gi
+      ephemeral-storage: 8Gi
+
+blackboxExporter:
+  image:
+    repository: bitnamilegacy/blackbox-exporter
+
+kube-state-metrics:
+  image:
+    registry: bitnamilegacy
+    repository: kube-state-metrics
+
+operator:
+  image:
+    repository: bitnamilegacy/prometheus-operator
+
+node-exporter:
+  image:
+    registry: bitnamilegacy
+    repository: node-exporter
+
+global:
+  security:
+    allowInsecureImages: true

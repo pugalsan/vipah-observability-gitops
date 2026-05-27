@@ -1,0 +1,23 @@
+# Optional parent "app of apps" — apply after updating repoURL
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vipah-observability
+  namespace: openshift-gitops
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: vipah
+  source:
+    repoURL: https://github.com/pugalsan/vipah-observability-gitops.git
+    targetRevision: main
+    path: argocd/apps
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: openshift-gitops
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

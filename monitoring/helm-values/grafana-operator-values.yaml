@@ -1,0 +1,16 @@
+operator:
+  containerSecurityContext:
+    readOnlyRootFilesystem: true
+  image:
+    repository: bitnamilegacy/grafana-operator
+
+grafana:
+  image:
+    repository: bitnamilegacy/grafana
+  config:
+    security:
+      admin_password: prom-operator
+  ingress:
+    enabled: false
+  labels:
+    dashboards: ssp-grafana
